@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Quiz FTTH e BA</title>
+<style>
+body{font-family:Arial;background:#0f172a;color:#fff;padding:20px}
+.box{max-width:700px;margin:auto;background:#020617;padding:20px;border-radius:10px}
+button{width:100%;margin:6px 0;padding:10px;border:none;border-radius:6px;background:#1e293b;color:#fff;font-size:16px}
+button:hover{background:#334155}
+.ok{background:#16a34a!important}
+.no{background:#dc2626!important}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Quiz – FTTH & BA</h2>
+<div id="q"></div>
+<div id="s"></div>
+</div>
+
+<script>
+const quiz=[
+["FTTH significa:",["Fibra até o poste","Fibra até a casa","Fibra híbrida"],1],
+["A V.tal é:",["Operadora","Rede neutra","Fabricante"],1],
+["Sistema de BA:",["NETQ","PEGA","HAS"],1],
+["Status E significa:",["Encerrado","Aberto","Pendente"],0]
+];
+let i=0,p=0;
+function load(){
+if(i>=quiz.length){document.getElementById("s").innerHTML=`✅ Pontuação: ${p}/${quiz.length}`;return;}
+let q=quiz[i];
+let h=`<p>${q[0]}</p>`;
+q[1].forEach((o,j)=>{
+h+=`<button onclick="ans(this,${j==q[2]})">${o}</button>`;
+});
+document.getElementById("q").innerHTML=h;
+}
+function ans(b,c){
+b.className=c?"ok":"no";
+if(c)p++;
+setTimeout(()=>{i++;load();},600);
+}
+load();
+</script>
+</body>
+</html>
